@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Bloom Almaty — нежные букеты с доставкой по Алматы за 2 часа</title>
+<meta name="description" content="Bloom Almaty: пионовидные розы, корзины, клубника в шоколаде. Доставка по Алматы за 2 часа, фото букета перед отправкой." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Marck+Script&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<script>document.documentElement.classList.add('js')</script>
+<style>
+:root{
+  --blush:#FBE6E8; --blush-2:#F6CBD3; --rose:#E48CA2; --rose-deep:#C9607D;
+  --cream:#FFF8F4; --peach:#FAD9C8; --butter:#FBEFC9; --sage:#D3DECB;
+  --ink:#4A2E37; --muted:#8A6B73; --white:#fff;
+  --ease:cubic-bezier(.22,.8,.3,1);
+  --script:'Marck Script','Segoe Script',cursive;
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --sans:'Manrope',system-ui,sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.55;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
+h1,h2,h3,p{margin:0}
+h1,h2{text-wrap:balance}p{text-wrap:pretty}
+.num{font-variant-numeric:tabular-nums}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+@media(min-width:900px){.wrap{padding:0 40px}}
+.script{font-family:var(--script);font-weight:400;letter-spacing:.005em}
+.serif{font-family:var(--serif)}
+
+/* top bar */
+.bar{position:sticky;top:0;z-index:40;background:rgba(255,248,244,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.bar-in{display:flex;align-items:center;justify-content:space-between;height:58px}
+.logo{display:flex;align-items:center;gap:10px}
+.logo-dot{width:38px;height:38px;border-radius:50%;background:linear-gradient(145deg,#F7B7C6,#E48CA2);display:grid;place-items:center;color:#fff;font-family:var(--script);font-size:22px;line-height:1;box-shadow:0 6px 16px -6px rgba(201,96,125,.7)}
+.logo-name{font-family:var(--script);font-size:26px;line-height:1;color:var(--rose-deep)}
+.pill{display:inline-flex;align-items:center;gap:8px;border-radius:999px;font-weight:600;font-size:15px;line-height:1;padding:13px 20px;transition:transform .15s ease-out,background-color .2s,box-shadow .2s}
+.pill:active{transform:scale(.96)}
+.pill-rose{background:var(--rose-deep);color:#fff;box-shadow:0 10px 22px -10px rgba(201,96,125,.9)}
+.pill-soft{background:var(--blush);color:var(--rose-deep)}
+.pill-white{background:#fff;color:var(--ink)}
+.cart-btn{position:relative;width:42px;height:42px;border-radius:50%;background:var(--blush);display:grid;place-items:center;color:var(--rose-deep)}
+.cart-btn b{position:absolute;top:-2px;right:-2px;min-width:19px;height:19px;border-radius:99px;background:var(--rose-deep);color:#fff;font-size:11px;display:grid;place-items:center;padding:0 5px}
+
+/* hero layout */
+.hero{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;grid-template-areas:"reel" "stories" "about";padding-top:6px}
+.hero>*{min-width:0}.a-reel{grid-area:reel}.a-stories{grid-area:stories}.a-about{grid-area:about}
+@media(min-width:900px){
+  .hero{grid-template-columns:minmax(0,1fr) 440px;grid-template-areas:"about reel" "stories reel";gap:28px 64px;align-items:center;padding-top:26px}
+  .a-about{align-self:end}.a-stories{align-self:start}
+}
+.reel{position:relative;overflow:hidden;border-radius:30px;aspect-ratio:9/15.5;max-height:calc(100svh - 150px);min-height:540px;width:100%;background:var(--blush-2);isolation:isolate;box-shadow:0 30px 60px -28px rgba(201,96,125,.55)}
+@media(min-width:900px){.reel{aspect-ratio:9/16;max-height:none;min-height:0;border-radius:36px}}
+.reel img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 55%;transform-origin:50% 60%;animation:kenburns 22s ease-in-out infinite alternate}
+.reel::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(74,46,55,.18) 0%,rgba(74,46,55,0) 28%,rgba(74,46,55,0) 48%,rgba(120,50,75,.62) 100%);z-index:1;pointer-events:none}
+.reel-top{position:absolute;top:16px;left:0;right:0;z-index:3;display:flex;flex-direction:column;align-items:center;gap:8px}
+.reel-progress{display:flex;gap:5px;width:calc(100% - 36px)}
+.reel-progress i{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.4);overflow:hidden;position:relative}
+.reel-progress i::after{content:"";position:absolute;inset:0;background:#fff;transform-origin:left;transform:scaleX(0);animation:progress 7s linear infinite}
+.reel-progress i:nth-child(2)::after{animation-delay:7s;animation-duration:7s}
+.reel-progress i:nth-child(3)::after{animation-delay:14s}
+.reel-progress i:nth-child(1)::after{animation-name:progress1}
+.reel-mark{display:flex;align-items:center;gap:8px;color:#fff;font-family:var(--script);font-size:22px;text-shadow:0 2px 12px rgba(0,0,0,.25)}
+.reel-mark .logo-dot{width:30px;height:30px;font-size:18px}
+.price-float{position:absolute;z-index:3;right:20px;top:42%;color:#fff;text-align:right;font-family:var(--serif);font-weight:600;font-size:32px;line-height:1;text-shadow:0 2px 14px rgba(120,50,75,.45)}
+.price-float small{display:block;margin-top:6px;font-family:var(--sans);font-weight:500;font-size:12px;letter-spacing:.04em;opacity:.95}
+.reel-cap{position:absolute;z-index:3;left:22px;right:22px;bottom:22px;color:#fff;text-align:center}
+.reel-cap h1{font-family:var(--script);font-weight:400;font-size:clamp(46px,13vw,64px);line-height:1.02;text-shadow:0 3px 22px rgba(120,50,75,.5)}
+.write{display:inline-block;clip-path:inset(-10% 100% -20% 0);animation:write 2.4s var(--ease) .5s forwards}
+.reel-cap p{margin-top:8px;font-family:var(--serif);font-style:italic;font-size:20px;line-height:1.25;text-shadow:0 2px 12px rgba(120,50,75,.5);opacity:0;animation:fadeup .9s var(--ease) 2.2s forwards}
+.reel-cap .pill{margin-top:16px;opacity:0;animation:fadeup .9s var(--ease) 2.6s forwards}
+.petals{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.petals i{position:absolute;top:-24px;width:14px;height:18px;border-radius:70% 0 70% 0;background:linear-gradient(135deg,#fff,#F8C9D4);opacity:.0;animation:petal 11s linear infinite}
+.petals i:nth-child(1){left:8%;animation-delay:0s;animation-duration:12s}
+.petals i:nth-child(2){left:24%;animation-delay:3s;width:10px;height:13px;animation-duration:10s}
+.petals i:nth-child(3){left:41%;animation-delay:6s;animation-duration:13s}
+.petals i:nth-child(4){left:58%;animation-delay:1.5s;width:11px;height:14px}
+.petals i:nth-child(5){left:73%;animation-delay:8s;animation-duration:12s}
+.petals i:nth-child(6){left:88%;animation-delay:4.5s;width:9px;height:12px;animation-duration:9s}
+.spark{position:absolute;z-index:2;width:12px;height:12px;background:#fff;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);animation:twinkle 3.2s ease-in-out infinite;opacity:0}
+.spark.s1{left:18%;top:22%}.spark.s2{left:70%;top:30%;animation-delay:1.1s;width:9px;height:9px}.spark.s3{left:34%;top:46%;animation-delay:2s;width:8px;height:8px}
+
+/* stories */
+.stories{display:flex;gap:16px;overflow-x:auto;padding:6px 18px 10px;margin:0 -18px;scrollbar-width:none;scroll-snap-type:x proximity}
+.stories::-webkit-scrollbar{display:none}
+@media(min-width:900px){.stories{margin:0;padding:6px 0 10px;flex-wrap:nowrap;overflow:visible;gap:10px}.story{width:72px}.ring{width:72px;height:72px}.ring span{width:64px;height:64px}}
+.story{flex:0 0 auto;width:76px;text-align:center;scroll-snap-align:start}
+.ring{position:relative;width:76px;height:76px;border-radius:50%;display:grid;place-items:center;overflow:hidden;transition:transform .15s ease-out}
+.story:active .ring{transform:scale(.96)}
+.ring::before{content:"";position:absolute;inset:-40%;background:conic-gradient(from 0deg,#F7B7C6,#FAD9C8,#FBEFC9,#D3DECB,#F7B7C6 62%,#E48CA2,#F7B7C6);animation:spin 7s linear infinite}
+.ring span{position:relative;width:68px;height:68px;border-radius:50%;border:3px solid var(--cream);overflow:hidden;background:var(--blush);display:grid;place-items:center}
+.ring span img{width:100%;height:100%;object-fit:cover}
+.ring span em{font-style:normal;font-family:var(--serif);font-weight:600;font-size:17px;color:var(--rose-deep);line-height:1}
+.story p{margin-top:7px;font-size:12px;line-height:1.25;font-weight:600;color:var(--ink)}
+
+/* about */
+.avatar-row{display:flex;align-items:center;gap:16px}
+.avatar{width:84px;height:84px;border-radius:50%;padding:3px;background:linear-gradient(145deg,#F7B7C6,#E48CA2);flex:0 0 auto}
+.avatar i{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:linear-gradient(145deg,#FCD3DC,#EFA0B4);font-style:normal;font-family:var(--script);font-size:44px;color:#fff;border:3px solid var(--cream)}
+.handle{font-weight:700;font-size:17px}
+.stats{display:flex;gap:18px;margin-top:6px}
+.stats div{line-height:1.15}.stats b{display:block;font-size:17px;font-weight:700}.stats span{font-size:12.5px;color:var(--muted)}
+.bio{margin-top:14px;font-size:15px;line-height:1.5;max-width:30em}
+.bio strong{font-weight:700}
+.about-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.about-h{display:none}
+@media(min-width:900px){
+  .about-h{display:block;font-family:var(--script);font-size:68px;line-height:1;color:var(--rose-deep);margin-bottom:22px;text-wrap:balance}
+  .avatar{width:96px;height:96px}
+}
+
+/* sections */
+section{scroll-margin-top:70px}
+.sec-h{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:46px 0 14px}
+.sec-h h2{font-family:var(--script);font-weight:400;font-size:38px;line-height:1.05;color:var(--rose-deep)}
+.sec-h small{font-size:13px;color:var(--muted);white-space:nowrap}
+.rail{display:flex;gap:14px;overflow-x:auto;padding:4px 18px 24px;margin:0 -18px;scroll-snap-type:x mandatory;scrollbar-width:none;align-items:flex-start}
+.rail::-webkit-scrollbar{display:none}
+@media(min-width:900px){.rail{margin:0 -40px;padding:4px 40px 28px;gap:20px}}
+.card{flex:0 0 auto;scroll-snap-align:start;width:72vw;max-width:300px;transition:transform .3s var(--ease)}
+.card.wide{width:84vw;max-width:380px}
+.card:nth-child(even){margin-top:26px}
+@media(min-width:900px){.card{width:290px}.card.wide{width:360px}}
+@media(hover:hover){.card:hover{transform:translateY(-6px)}.card:hover .photo img{transform:scale(1.05)}}
+.photo{position:relative;border-radius:26px;overflow:hidden;background:var(--blush);aspect-ratio:4/5;box-shadow:0 22px 34px -24px rgba(201,96,125,.65)}
+.card.tall .photo{aspect-ratio:3/4.2}
+.photo img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(74,46,55,0) 55%,rgba(120,50,75,.55) 100%);pointer-events:none}
+.photo .cap{position:absolute;z-index:2;left:16px;right:16px;bottom:14px;color:#fff;font-family:var(--script);font-size:27px;line-height:1.05;text-shadow:0 2px 14px rgba(120,50,75,.5)}
+.badge{position:absolute;z-index:2;top:14px;left:14px;padding:7px 13px;border-radius:99px;background:rgba(255,255,255,.88);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);font-family:var(--serif);font-weight:600;font-size:20px;line-height:1;color:var(--rose-deep)}
+.heart{position:absolute;z-index:3;top:10px;right:10px;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:#fff;transition:transform .15s ease-out}
+.heart:active{transform:scale(.9)}
+.heart svg{width:26px;height:26px;fill:rgba(255,255,255,.18);stroke:currentColor;stroke-width:1.8;filter:drop-shadow(0 2px 6px rgba(0,0,0,.25))}
+.heart.on svg{fill:#F0587E;stroke:#F0587E;animation:heartpop .55s var(--ease)}
+.heart::before{content:"";position:absolute;inset:6px;border-radius:50%;border:2px solid #F0587E;opacity:0;transform:scale(.4)}
+.heart.on::before{animation:burst .6s ease-out}
+.meta{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 4px 0}
+.meta h3{font-size:15px;font-weight:600;line-height:1.3}
+.meta p{font-size:12.5px;color:var(--muted);margin-top:1px}
+.add{flex:0 0 auto;padding:10px 15px;border-radius:99px;background:var(--blush);color:var(--rose-deep);font-weight:700;font-size:13px;line-height:1;transition:transform .15s ease-out,background-color .2s,color .2s}
+.add:active{transform:scale(.96)}
+.add.done{background:var(--rose-deep);color:#fff}
+
+.num,.badge,.price-float,.price-big,.line .p,.sum b,.rating b{font-variant-numeric:lining-nums tabular-nums;font-feature-settings:'lnum' 1}
+.stories,.rail{scroll-padding-left:18px}
+@media(min-width:900px){.rail{scroll-padding-left:40px}}
+.price-float{padding:12px 16px 10px;border-radius:22px;background:rgba(120,50,75,.26);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.pill-rose.add{background:var(--rose-deep);color:#fff;font-size:15px}
+.pill-rose.add.done{background:#2f7d5b}
+/* product detail */
+.pdp{display:grid;gap:22px;background:linear-gradient(180deg,var(--blush) 0%,#FFEFEF 100%);border-radius:36px;padding:16px 16px 26px;margin-top:10px}
+@media(min-width:900px){.pdp{grid-template-columns:420px 1fr;gap:56px;padding:30px;align-items:center}}
+.pdp .photo{aspect-ratio:4/5}
+.pdp h2{font-family:var(--script);font-weight:400;font-size:42px;line-height:1.05;color:var(--rose-deep)}
+.pdp .sub{color:var(--muted);margin-top:6px;font-size:15px;max-width:28em}
+.price-big{font-family:var(--serif);font-weight:600;font-size:44px;line-height:1;margin-top:14px;color:var(--ink)}
+.lbl{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:22px 0 9px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer;margin:0}
+.opt span{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:74px;padding:11px 16px;border-radius:999px;background:#fff;font-weight:700;font-size:15px;line-height:1.1;transition:background-color .2s,color .2s,transform .15s ease-out;box-shadow:0 6px 14px -10px rgba(201,96,125,.6)}
+.opt span small{font-weight:500;font-size:12px;opacity:.75}
+.opt input:checked+span{background:var(--rose-deep);color:#fff}
+.opt input:focus-visible+span{outline:3px solid var(--rose);outline-offset:2px}
+.opt:active span{transform:scale(.96)}
+.toggle{display:flex;align-items:center;gap:14px;background:#fff;border-radius:22px;padding:14px 16px;box-shadow:0 6px 14px -10px rgba(201,96,125,.6)}
+.toggle b{display:block;font-size:15px}.toggle small{color:var(--muted);font-size:13px;line-height:1.35;display:block}
+.switch{position:relative;flex:0 0 auto;margin-left:auto;width:50px;height:30px}
+.switch input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer;z-index:2}
+.switch i{position:absolute;inset:0;border-radius:99px;background:#EBD9DD;transition:background-color .25s}
+.switch i::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 5px rgba(0,0,0,.2);transition:transform .3s var(--ease)}
+.switch input:checked+i{background:var(--rose)}
+.switch input:checked+i::after{transform:translateX(20px)}
+.switch input:focus-visible+i{outline:3px solid var(--rose);outline-offset:2px}
+.cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+
+/* checkout */
+.checkout{display:grid;gap:18px}
+@media(min-width:900px){.checkout{grid-template-columns:1fr 1fr;gap:28px;align-items:start}}
+.sheet{background:#fff;border-radius:32px;padding:22px 20px;box-shadow:0 30px 50px -34px rgba(201,96,125,.55)}
+.line{display:flex;align-items:center;gap:14px;padding:12px 0}
+.line+.line{border-top:1px dashed #F0D3D9}
+.line img{width:64px;height:64px;border-radius:20px;object-fit:cover}
+.line div{flex:1;min-width:0}.line b{display:block;font-size:15px;line-height:1.3}.line small{color:var(--muted);font-size:13px}
+.line .p{font-family:var(--serif);font-weight:600;font-size:21px;flex:0 0 auto}
+.sum{display:flex;justify-content:space-between;align-items:baseline;margin-top:8px;padding-top:14px;border-top:1px dashed #F0D3D9}
+.sum span{color:var(--muted)}.sum b{font-family:var(--serif);font-size:32px;line-height:1}
+.field{display:block;margin-top:14px}
+.field span{display:block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:7px}
+.field input[type=text]{width:100%;border:0;background:var(--blush);border-radius:20px;padding:15px 18px;font:inherit;font-size:16px;color:var(--ink);outline:none;transition:box-shadow .2s}
+.field input[type=text]:focus{box-shadow:0 0 0 3px var(--rose)}
+.pay-note{margin-top:12px;text-align:center;font-size:13px;color:var(--muted)}
+
+/* reviews */
+.chat{display:flex;flex-direction:column;gap:10px;max-width:560px}
+.bub{max-width:86%;padding:13px 17px;border-radius:24px;font-size:15px;line-height:1.45;position:relative}
+.bub.in{align-self:flex-start;background:#fff;border-bottom-left-radius:8px;box-shadow:0 8px 18px -14px rgba(201,96,125,.7)}
+.bub.out{align-self:flex-end;background:linear-gradient(145deg,#F4A6B9,#E48CA2);color:#fff;border-bottom-right-radius:8px}
+.bub small{display:block;margin-top:4px;font-size:11.5px;opacity:.7}
+.reviews{display:grid;gap:30px}
+@media(min-width:900px){.reviews{grid-template-columns:1fr 1fr;align-items:center;gap:60px}}
+.rating{display:flex;align-items:center;gap:14px;background:var(--butter);border-radius:30px;padding:20px 22px}
+.rating b{font-family:var(--serif);font-size:56px;line-height:.9;font-weight:600}
+.rating p{font-size:14px;line-height:1.4}
+.trust{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.trust span{background:var(--sage);border-radius:99px;padding:9px 15px;font-size:13.5px;font-weight:600}
+.trust span:nth-child(2){background:var(--peach)}.trust span:nth-child(3){background:var(--blush-2)}
+
+/* footer + sticky */
+footer{margin-top:60px;background:linear-gradient(180deg,var(--blush) 0%,var(--blush-2) 100%);border-radius:40px 40px 0 0;padding:44px 0 120px}
+@media(min-width:900px){footer{padding-bottom:50px}}
+.foot{display:grid;gap:26px}
+@media(min-width:900px){.foot{grid-template-columns:1.3fr 1fr 1fr}}
+.foot h2{font-family:var(--script);font-weight:400;font-size:44px;line-height:1;color:var(--rose-deep)}
+.foot h4{margin:0 0 8px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.foot a{display:block;padding:4px 0;font-weight:600}
+.foot p{font-size:15px}
+.fine{margin-top:26px;font-size:12.5px;color:var(--muted)}
+.dock{position:fixed;z-index:50;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));display:flex;gap:10px;align-items:center;padding:8px;border-radius:999px;background:rgba(255,255,255,.88);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 18px 40px -16px rgba(120,50,75,.5);max-width:520px;margin:0 auto}
+.dock .pill{flex:1;justify-content:center;padding:15px 16px}
+.dock .cart-btn{flex:0 0 auto;width:50px;height:50px}
+@media(min-width:900px){.dock{left:auto;right:28px;bottom:28px;margin:0}}
+.toast{position:fixed;z-index:60;left:50%;bottom:92px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:11px 18px;border-radius:99px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .25s,transform .35s var(--ease)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* motion */
+@keyframes kenburns{from{transform:scale(1.02) translate3d(0,0,0)}to{transform:scale(1.14) translate3d(-1.5%,-2%,0)}}
+@keyframes write{to{clip-path:inset(-10% 0 -20% 0)}}
+@keyframes fadeup{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes progress{0%{transform:scaleX(0)}100%{transform:scaleX(1)}}
+@keyframes progress1{0%{transform:scaleX(0)}33%{transform:scaleX(1)}100%{transform:scaleX(1)}}
+@keyframes petal{0%{transform:translate3d(0,-20px,0) rotate(0);opacity:0}10%{opacity:.85}50%{transform:translate3d(24px,300px,0) rotate(160deg)}100%{transform:translate3d(-16px,640px,0) rotate(340deg);opacity:0}}
+@keyframes twinkle{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:.95;transform:scale(1)}}
+@keyframes pop{0%{opacity:0;transform:scale(.5)}70%{transform:scale(1.08)}100%{opacity:1;transform:scale(1)}}
+@keyframes heartpop{0%{transform:scale(.6)}45%{transform:scale(1.35)}100%{transform:scale(1)}}
+@keyframes burst{0%{opacity:.9;transform:scale(.4)}100%{opacity:0;transform:scale(1.9)}}
+.js .reveal{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:calc(var(--i,0)*90ms)}
+.js .reveal.in{opacity:1;transform:none}
+.js .reveal .badge{opacity:0;transform:scale(.5)}
+.js .reveal.in .badge{animation:pop .6s var(--ease) calc(var(--i,0)*90ms + .35s) both}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .js .reveal,.js .reveal .badge{opacity:1!important;transform:none!important}
+  .write{clip-path:none!important}
+  .reel-cap p,.reel-cap .pill{opacity:1!important}
+  .reel-progress i::after{transform:scaleX(1)}
+  .petals,.spark{display:none}
+}
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="wrap bar-in">
+    <a href="#top" class="logo" aria-label="Bloom Almaty"><span class="logo-dot">B</span><span class="logo-name">Bloom Almaty</span></a>
+    <a href="#checkout" class="cart-btn" aria-label="Корзина"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l-1 11H7L6 8Z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg><b id="cartN" class="num">2</b></a>
+  </div>
+</header>
+
+<main id="top" class="wrap">
+  <div class="hero">
+    <div class="a-reel">
+      <div class="reel">
+        <img class="bg" src="img/reel-hearts.jpg" alt="Девушка держит большой нежный букет в форме сердца на розовом фоне" fetchpriority="high" />
+        <div class="petals" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <span class="spark s1" aria-hidden="true"></span><span class="spark s2" aria-hidden="true"></span><span class="spark s3" aria-hidden="true"></span>
+        <div class="reel-top">
+          <div class="reel-progress" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="reel-mark"><span class="logo-dot">B</span>Bloom Almaty</div>
+        </div>
+        <div class="price-float num">25.000₸<small>доставка за 2 часа</small></div>
+        <div class="reel-cap">
+          <h1><span class="write">Дарите эмоции</span></h1>
+          <p>а мы позаботимся о красоте</p>
+          <a class="pill pill-white" href="#nezhnye">Смотреть букеты</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="a-stories">
+      <div class="stories" aria-label="Подборки">
+        <a class="story" href="#nezhnye"><div class="ring"><span><em class="num">20k</em></span></div><p>до 20.000₸</p></a>
+        <a class="story" href="#nezhnye"><div class="ring"><span><img src="img/basket-peach.jpg" alt="" /></span></div><p>до 30.000₸</p></a>
+        <a class="story" href="#pion"><div class="ring"><span><img src="img/peonies-lush.jpg" alt="" /></span></div><p>до 40.000₸</p></a>
+        <a class="story" href="#pion"><div class="ring"><span><img src="img/big-bouquet.jpg" alt="" /></span></div><p>Big букеты</p></a>
+        <a class="story" href="#nezhnye"><div class="ring"><span><img src="img/roses-vase.jpg" alt="" /></span></div><p>Розы</p></a>
+        <a class="story" href="#klubnika"><div class="ring"><span><img src="img/strawberry.jpg" alt="" /></span></div><p>Клубника в шоколаде</p></a>
+        <a class="story" href="#otzyvy"><div class="ring"><span><img src="img/girl-pink.jpg" alt="" /></span></div><p>Отзывы</p></a>
+      </div>
+    </div>
+
+    <div class="a-about">
+      <h2 class="about-h">Нежные букеты, которые хочется получать</h2>
+      <div class="avatar-row">
+        <div class="avatar"><i>B</i></div>
+        <div>
+          <div class="handle">@bloom.almaty</div>
+          <div class="stats">
+            <div><b class="num">4.9 ★</b><span>2ГИС</span></div>
+            <div><b class="num">2 часа</b><span>доставка</span></div>
+            <div><b>Фото</b><span>до отправки</span></div>
+          </div>
+        </div>
+      </div>
+      <p class="bio"><strong>Цветы и клубника в шоколаде 🌸</strong><br />Собираем вручную в день заказа. Доставка по Алматы, анонимно по желанию. Оплата Kaspi 💗</p>
+      <div class="about-btns">
+        <a class="pill pill-rose" href="https://wa.me/77075551234">Заказать в WhatsApp</a>
+        <a class="pill pill-soft" href="https://instagram.com/bloom.almaty">Instagram</a>
+      </div>
+    </div>
+  </div>
+
+  <section id="nezhnye">
+    <div class="sec-h"><h2>Нежные корзины</h2><small>листайте →</small></div>
+    <div class="rail">
+      <article class="card wide reveal" style="--i:0">
+        <div class="photo"><img src="img/basket-peach.jpg" alt="Нежный букет из пионовидных роз и эвкалипта с атласной лентой" loading="lazy" /><span class="badge num">25.000₸</span><button class="heart" aria-label="В избранное"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.2-9.4C1.6 7.7 3.6 4.5 6.9 4.5c2 0 3.5 1.1 5.1 3 1.6-1.9 3.1-3 5.1-3 3.3 0 5.3 3.2 4.1 6.6-1.700 4.800-9.200 9.400-9.200 9.400Z"/></svg></button><div class="cap">Нежность</div></div>
+        <div class="meta"><div><h3>Нежный рассвет</h3><p>пионовидные розы, эвкалипт</p></div><button class="add">в корзину</button></div>
+      </article>
+      <article class="card reveal" style="--i:1">
+        <div class="photo"><img src="img/roses-vase.jpg" alt="Кремовые и розовые садовые розы в стеклянной вазе" loading="lazy" /><span class="badge num">18.000₸</span><button class="heart" aria-label="В избранное"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.2-9.4C1.6 7.7 3.6 4.5 6.9 4.5c2 0 3.5 1.1 5.1 3 1.6-1.9 3.1-3 5.1-3 3.3 0 5.3 3.2 4.1 6.6-1.700 4.800-9.200 9.400-9.200 9.400Z"/></svg></button><div class="cap">Розы для неё</div></div>
+        <div class="meta"><div><h3>Садовые розы</h3><p>15 веточек</p></div><button class="add">в корзину</button></div>
+      </article>
+      <article class="card tall reveal" style="--i:2">
+        <div class="photo"><img src="img/paper-wrap.jpg" alt="Букет в нежной крафтовой упаковке в руках" loading="lazy" /><span class="badge num">32.000₸</span><button class="heart" aria-label="В избранное"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.2-9.4C1.6 7.7 3.6 4.5 6.9 4.5c2 0 3.5 1.1 5.1 3 1.6-1.9 3.1-3 5.1-3 3.3 0 5.3 3.2 4.1 6.6-1.700 4.800-9.200 9.400-9.200 9.400Z"/></svg></button><div class="cap">Для особенных мгновений</div></div>
+        <div class="meta"><div><h3>Шёпот пионов</h3><p>в упаковке с лентой</p></div><button class="add">в корзину</button></div>
+      </article>
+      <article class="card reveal" style="--i:3">
+        <div class="photo"><img src="img/roses-pink.jpg" alt="Яркие малиновые розы" loading="lazy" style="object-position:30% 50%" /><span class="badge num">19.000₸</span><button class="heart" aria-label="В избранное"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.2-9.4C1.6 7.7 3.6 4.5 6.9 4.5c2 0 3.5 1.1 5.1 3 1.6-1.9 3.1-3 5.1-3 3.3 0 5.3 3.2 4.1 6.6-1.700 4.800-9.200 9.400-9.200 9.400Z"/></svg></button><div class="cap">Малина</div></div>
+        <div class="meta"><div><h3>Малиновые розы</h3><p>моно, 11 шт.</p></div><button class="add">в корзину</button></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="pion">
+    <div class="sec-h"><h2>Пионовидная любовь</h2><small>листайте →</small></div>
+    <div class="rail">
+      <article class="card tall reveal" style="--i:0">
+        <div class="photo"><img src="img/peony-vase.jpg" alt="Пионовидные розовые розы в вазе" loading="lazy" /><span class="badge num">35.000₸</span><button class="heart" aria-label="В избранное"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.2-9.4C1.6 7.7 3.6 4.5 6.9 4.5c2 0 3.5 1.1 5.1 3 1.6-1.9 3.1-3 5.1-3 3.3 0 5.3 3.2 4.1 6.6-1.700 4.800-9.200 9.400-9.200 9.400Z"/></svg></button><div class="cap">Пионовидная любовь</div></div>
+        <div class="meta"><div><h3>Шелковые пионы</h3><p>S · M · L</p></div><a class="add" href="#pdp">выбрать</a></div>
+      </article>
+      <article class="card reveal" style="--i:1">
+        <div class="photo"><img src="img/girl-pink.jpg" alt="Девушка в розовом платье держит маленький букет" loading="lazy" /><span class="badge num">22.000₸</span><button class="heart" aria-label="В избранное"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.2-9.4C1.6 7.7 3.6 4.5 6.9 4.5c2 0 3.5 1.1 5.1 3 1.6-1.9 3.1-3 5.1-3 3.3 0 5.3 3.2 4.1 6.6-1.700 4.800-9.200 9.400-9.200 9.400Z"/></svg></button><div class="cap">Первое свидание</div></div>
+        <div class="meta"><div><h3>Букет «Румянец»</h3><p>персик и розовый</p></div><button class="add">в корзину</button></div>
+      </article>
+      <article class="card wide reveal" style="--i:2">
+        <div class="photo"><img src="img/peonies-lush.jpg" alt="Пышные розовые пионы крупным планом" loading="lazy" /><span class="badge num">28.000₸</span><button class="heart" aria-label="В избранное"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.2-9.4C1.6 7.7 3.6 4.5 6.9 4.5c2 0 3.5 1.1 5.1 3 1.6-1.9 3.1-3 5.1-3 3.3 0 5.3 3.2 4.1 6.6-1.700 4.800-9.200 9.400-9.200 9.400Z"/></svg></button><div class="cap">Облако пионов</div></div>
+        <div class="meta"><div><h3>Облако из пионов</h3><p>25 пионовидных роз</p></div><button class="add">в корзину</button></div>
+      </article>
+      <article class="card reveal" style="--i:3">
+        <div class="photo"><img src="img/girl-tulips.jpg" alt="Девушка держит букет тюльпанов" loading="lazy" /><span class="badge num">14.500₸</span><button class="heart" aria-label="В избранное"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.2-9.4C1.6 7.7 3.6 4.5 6.9 4.5c2 0 3.5 1.1 5.1 3 1.6-1.9 3.1-3 5.1-3 3.300 0 5.300 3.200 4.100 6.600-1.700 4.800-9.200 9.400-9.200 9.400Z"/></svg></button><div class="cap">Весна в руках</div></div>
+        <div class="meta"><div><h3>Тюльпаны</h3><p>25 шт. · до 15.000₸</p></div><button class="add">в корзину</button></div>
+      </article>
+      <article class="card tall reveal" style="--i:4">
+        <div class="photo"><img src="img/girl-bouquet.jpg" alt="Девушка в белом держит полевой букет" loading="lazy" style="object-position:50% 70%" /><span class="badge num">29.000₸</span><button class="heart" aria-label="В избранное"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.2-9.4C1.6 7.7 3.6 4.5 6.9 4.5c2 0 3.5 1.1 5.1 3 1.6-1.9 3.1-3 5.1-3 3.3 0 5.3 3.2 4.1 6.6-1.700 4.800-9.200 9.400-9.200 9.400Z"/></svg></button><div class="cap">Летний луг</div></div>
+        <div class="meta"><div><h3>Луговой букет</h3><p>сезонные цветы</p></div><button class="add">в корзину</button></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="klubnika">
+    <div class="sec-h"><h2>Клубника в шоколаде</h2><small>новинка 🍓</small></div>
+    <div class="rail">
+      <article class="card wide reveal" style="--i:0">
+        <div class="photo"><img src="img/strawberry-hands.jpg" alt="Руки держат свежую клубнику" loading="lazy" /><span class="badge num">12.000₸</span><button class="heart" aria-label="В избранное"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.2-9.4C1.6 7.7 3.6 4.5 6.9 4.5c2 0 3.5 1.1 5.1 3 1.6-1.9 3.1-3 5.1-3 3.3 0 5.3 3.2 4.1 6.6-1.700 4.800-9.200 9.400-9.200 9.400Z"/></svg></button><div class="cap">Сладкий комплимент</div></div>
+        <div class="meta"><div><h3>Бокс «Комплимент»</h3><p>клубника в бельгийском шоколаде</p></div><button class="add">в корзину</button></div>
+      </article>
+      <article class="card reveal" style="--i:1">
+        <div class="photo"><img src="img/strawberry.jpg" alt="Клубника, ягоды и шоколадные десерты" loading="lazy" style="object-position:30% 55%" /><span class="badge num">24.000₸</span><button class="heart" aria-label="В избранное"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.2-9.4C1.6 7.7 3.6 4.5 6.9 4.5c2 0 3.5 1.1 5.1 3 1.6-1.9 3.1-3 5.1-3 3.3 0 5.3 3.2 4.1 6.6-1.700 4.800-9.200 9.400-9.200 9.400Z"/></svg></button><div class="cap">Big бокс</div></div>
+        <div class="meta"><div><h3>Большой бокс</h3><p>24 ягоды</p></div><button class="add">в корзину</button></div>
+      </article>
+      <article class="card reveal" style="--i:2">
+        <div class="photo" style="background:linear-gradient(160deg,var(--butter),var(--peach));display:grid;place-items:center;text-align:center;padding:22px"><div class="script" style="font-size:34px;line-height:1.1;color:var(--rose-deep)">Букет + клубника<br />= комплимент 💗</div><span class="badge num" style="top:14px">+6.000₸</span></div>
+        <div class="meta"><div><h3>Добавьте бокс к букету</h3><p>соберём в один подарок</p></div></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="pdp">
+    <div class="sec-h"><h2>Выберите свой</h2><small>размер · открытка · время</small></div>
+    <div class="pdp reveal">
+      <div class="photo"><img src="img/peony-vase.jpg" alt="Шелковые пионы — пионовидные розы в вазе" loading="lazy" /><span class="badge num">от 24.000₸</span><div class="cap">Пионовидная любовь</div></div>
+      <div>
+        <h2>Шелковые пионы</h2>
+        <p class="sub">Пионовидные розы и зелень. Собираем в день доставки, перед выездом курьера присылаем фото в WhatsApp.</p>
+        <div class="price-big num" id="pdpPrice">35.000₸</div>
+
+        <div class="lbl">Размер</div>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="size" value="24000" /><span>S<small class="num">24.000₸</small></span></label>
+          <label class="opt"><input type="radio" name="size" value="35000" checked /><span>M<small class="num">35.000₸</small></span></label>
+          <label class="opt"><input type="radio" name="size" value="45000" /><span>L<small class="num">45.000₸</small></span></label>
+        </div>
+
+        <div class="lbl">Открытка</div>
+        <label class="toggle"><div><b>Добавить открытку 💌</b><small>напишем ваш текст от руки · +1.000₸</small></div><span class="switch"><input type="checkbox" id="card" /><i></i></span></label>
+
+        <div class="lbl">Когда привезти</div>
+        <div class="opts" style="margin-bottom:8px">
+          <label class="opt"><input type="radio" name="day" checked /><span>Сегодня</span></label>
+          <label class="opt"><input type="radio" name="day" /><span>Завтра</span></label>
+          <label class="opt"><input type="radio" name="day" /><span>5 декабря</span></label>
+        </div>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="time" /><span>14–16</span></label>
+          <label class="opt"><input type="radio" name="time" checked /><span>16–18</span></label>
+          <label class="opt"><input type="radio" name="time" /><span>18–20</span></label>
+          <label class="opt"><input type="radio" name="time" /><span>20–22</span></label>
+        </div>
+
+        <div class="cta-row">
+          <button class="pill pill-rose add" id="pdpAdd" style="padding:16px 26px">Добавить в корзину</button>
+          <a class="pill pill-soft" href="https://wa.me/77075551234">Спросить в WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="checkout">
+    <div class="sec-h"><h2>Ваш заказ</h2><small>2 позиции</small></div>
+    <div class="checkout">
+      <div class="sheet reveal">
+        <div class="line"><img src="img/peony-vase.jpg" alt="" /><div><b>Шелковые пионы, M</b><small>с открыткой</small></div><span class="p num">36.000₸</span></div>
+        <div class="line"><img src="img/strawberry-hands.jpg" alt="" /><div><b>Бокс «Комплимент»</b><small>клубника в шоколаде</small></div><span class="p num">12.000₸</span></div>
+        <div class="line"><div><b>Доставка по Алматы</b><small>за 2 часа</small></div><span class="p" style="font-size:18px">бесплатно</span></div>
+        <div class="sum"><span>Итого</span><b class="num">48.000₸</b></div>
+      </div>
+      <div class="sheet reveal" style="--i:1">
+        <label class="field" style="margin-top:0"><span>Куда привезти</span><input type="text" value="пр. Достык 118, кв. 24" autocomplete="street-address" /></label>
+        <div class="lbl" style="margin-top:18px">Оплата</div>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="pay" checked /><span style="min-width:112px">Kaspi</span></label>
+          <label class="opt"><input type="radio" name="pay" /><span style="min-width:112px">Картой</span></label>
+        </div>
+        <label class="toggle" style="margin-top:18px;background:var(--blush);box-shadow:none"><div><b>Анонимная доставка 🤫</b><small>получатель не увидит ваше имя и номер</small></div><span class="switch"><input type="checkbox" checked /><i></i></span></label>
+        <button class="pill pill-rose" style="width:100%;justify-content:center;margin-top:20px;padding:17px">Оплатить 48.000₸</button>
+        <p class="pay-note">Перед выездом пришлём фото вашего букета в WhatsApp 📸</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="otzyvy">
+    <div class="sec-h"><h2>Пишут нам 💌</h2><small>отзывы</small></div>
+    <div class="reviews">
+      <div class="chat">
+        <div class="bub in reveal" style="--i:0">Девочки, букет просто космос 😍 Подруга плакала от счастья<small>Айгерим · 2ГИС</small></div>
+        <div class="bub out reveal" style="--i:1">Спасибо, что выбрали нас 💗 Фото перед отправкой уже у вас!</div>
+        <div class="bub in reveal" style="--i:2">Заказывала анонимно. Привезли ровно к 18:00, открытка с моим текстом ✨<small>Дана</small></div>
+        <div class="bub in reveal" style="--i:3">Пионы стояли 10 дней, как с картинки 🌸<small>Мадина · Instagram</small></div>
+      </div>
+      <div class="reveal">
+        <div class="rating"><b class="num">4.9</b><p><strong>★★★★★ на 2ГИС</strong><br />здесь будет рейтинг вашего магазина</p></div>
+        <div class="trust"><span>🌿 Свежесть 3 дня или замена</span><span>📸 Фото до отправки</span><span>🚗 Доставка 2 часа</span></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div><h2>Bloom Almaty</h2><p style="margin-top:10px;max-width:24em">Нежные букеты и клубника в шоколаде с доставкой по Алматы.</p></div>
+    <div><h4>Контакты</h4><p>ул. Желтоксан, 115, Алматы<br />ежедневно 09:00–22:00</p><a href="tel:+77075551234">+7 707 555 12 34</a></div>
+    <div><h4>Мы в сети</h4><a href="https://wa.me/77075551234">WhatsApp</a><a href="https://instagram.com/bloom.almaty">Instagram @bloom.almaty</a></div>
+    <p class="fine" style="grid-column:1/-1">Демо-макет. Bloom Almaty — вымышленный магазин, фото с Unsplash.</p>
+  </div>
+</footer>
+
+<div class="dock"><a class="pill pill-rose" href="https://wa.me/77075551234"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 3.5A11 11 0 0 0 3.2 17.200L2 22l4.900-1.200A11 11 0 1 0 20.500 3.500Zm-8.400 17a9 9 0 0 1-4.600-1.300l-.3-.2-2.900.7.8-2.800-.2-.3a9 9 0 1 1 7.200 3.900Zm5-6.700c-.3-.1-1.600-.8-1.900-.9s-.4-.1-.6.100l-.9 1.100c-.2.200-.3.200-.6.100a7.400 7.400 0 0 1-3.700-3.200c-.3-.5.300-.5.800-1.500.1-.2 0-.3 0-.5l-.9-2c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.300 3 3 0 0 0-.9 2.200 5.200 5.200 0 0 0 1.100 2.800 11.900 11.900 0 0 0 4.600 4c1.700.7 2.400.8 3.200.6a2.700 2.700 0 0 0 1.800-1.300 2.200 2.200 0 0 0 .2-1.300c-.1-.1-.3-.2-.6-.3Z"/></svg>Заказать в WhatsApp</a><a class="cart-btn" href="#checkout" aria-label="Корзина"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l-1 11H7L6 8Z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg><b id="cartN2" class="num">2</b></a></div>
+<div class="toast" id="toast" role="status">Добавлено в корзину 💗</div>
+
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var els = document.querySelectorAll('.reveal');
+  if (reduce || !('IntersectionObserver' in window)) { els.forEach(function(e){e.classList.add('in')}); }
+  else {
+    var io = new IntersectionObserver(function(es){ es.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target);} }); },{threshold:.15,rootMargin:'0px 0px -6% 0px'});
+    els.forEach(function(e){io.observe(e)});
+  }
+  document.querySelectorAll('.heart').forEach(function(h){ h.addEventListener('click',function(){ h.classList.toggle('on'); }); });
+  var n = 2, c1=document.getElementById('cartN'), c2=document.getElementById('cartN2'), toast=document.getElementById('toast'), tt;
+  document.querySelectorAll('button.add').forEach(function(b){ b.addEventListener('click',function(){ n++; c1.textContent=c2.textContent=n; var t=b.textContent; if(!b.classList.contains('pill')){ b.classList.add('done'); b.textContent='✓ добавлено'; setTimeout(function(){b.classList.remove('done');b.textContent=t},1600);} toast.classList.add('show'); clearTimeout(tt); tt=setTimeout(function(){toast.classList.remove('show')},1500); }); });
+  var price=document.getElementById('pdpPrice'), card=document.getElementById('card');
+  function fmt(v){ return String(v).replace(/\B(?=(\d{3})+(?!\d))/g,'.')+'₸'; }
+  function upd(){ var s=document.querySelector('input[name=size]:checked'); var v=parseInt(s.value,10)+(card.checked?1000:0); price.textContent=fmt(v); }
+  document.querySelectorAll('input[name=size]').forEach(function(i){i.addEventListener('change',upd)}); card.addEventListener('change',upd);
+})();
+</script>
+</body>
+</html>
